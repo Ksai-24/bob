@@ -1,23 +1,23 @@
 pipeline {
     agent any
-
+ 
     stages {
-
-        stage('BUILD' ) {
+        stage('Clone Repository') {
             steps {
-                echo 'Repository cloned successfully'
+                git branch: 'main',
+                    url: 'https://github.com/Ksai-24/bob.git'
             }
         }
-
-        stage('TEST') {
+ 
+        stage('Build') {
             steps {
-                sh 'javac hello.java'
+                sh 'javac Hello.java'
             }
         }
-
-        stage('DEPLOY') {
+ 
+        stage('Run') {
             steps {
-                sh 'java Main'
+                sh 'java Hello'
             }
         }
     }
