@@ -1,21 +1,18 @@
 node {
-
-    stage('BUILD') {
-        echo "Building Java Application..."
-        checkout scm
+    stage('Build') {
+        echo 'Building Java Application...'
+        git branch: 'main',
+            url: 'https://github.com/Ksai-24/bob.git'
         sh 'javac hello.java'
-        echo "Build Completed Successfully"
+        echo 'Build Completed Successfully'
     }
 
-    stage('TEST') {
-        echo "Testing Java Application..."
-        sh 'java Main'
-        echo "Testing Completed Successfully"
+    stage('Test') {
+        echo 'Testing Java Application...'
+        sh 'java hello'
     }
 
-    stage('DEPLOY') {
-        echo "Deploying Java Application..."
-        echo "Deployment Successful!"
+    stage('Deploy') {
+        echo 'Deployment stage completed'
     }
-
 }
